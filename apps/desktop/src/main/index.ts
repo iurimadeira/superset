@@ -26,7 +26,7 @@ import {
 import { setupAgentHooks } from "./lib/agent-setup";
 import { initAppState } from "./lib/app-state";
 import { requestAppleEventsAccess } from "./lib/apple-events-permission";
-import { setupAutoUpdater } from "./lib/auto-updater";
+// import { setupAutoUpdater } from "./lib/auto-updater"; // disabled on fork
 import { resolveDevWorkspaceName } from "./lib/dev-workspace-name";
 import { setWorkspaceDockIcon } from "./lib/dock-icon";
 import { loadWebviewBrowserExtension } from "./lib/extensions";
@@ -371,7 +371,7 @@ if (!gotTheLock) {
 		}
 
 		await makeAppSetup(() => MainWindow());
-		setupAutoUpdater();
+		// setupAutoUpdater(); // disabled on fork — never auto-update from upstream
 		initTray();
 
 		const coldStartUrl = findDeepLinkInArgv(process.argv);

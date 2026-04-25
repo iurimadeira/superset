@@ -43,13 +43,9 @@ function isPrereleaseBuild(): boolean {
 const IS_PRERELEASE = isPrereleaseBuild();
 const IS_AUTO_UPDATE_PLATFORM = PLATFORM.IS_MAC || PLATFORM.IS_LINUX;
 
-// Use explicit feed URLs to ensure we always fetch platform-specific manifests
-// (for example latest-mac.yml and latest-linux.yml) from the correct release.
-// - Stable: fetches from /releases/latest/download/ (latest non-prerelease)
-// - Canary: fetches from /releases/download/desktop-canary/ (rolling canary tag)
-const UPDATE_FEED_URL = IS_PRERELEASE
-	? "https://github.com/superset-sh/superset/releases/download/desktop-canary"
-	: "https://github.com/superset-sh/superset/releases/latest/download";
+// Fork: feed disabled. Sentinel URL ensures any code path that bypasses the
+// setupAutoUpdater() guard cannot reach upstream releases.
+const UPDATE_FEED_URL = "http://127.0.0.1:0";
 
 export interface AutoUpdateStatusEvent {
 	status: AutoUpdateStatus;
@@ -157,6 +153,8 @@ export function checkForUpdates(): void {
 }
 
 export function checkForUpdatesInteractive(): void {
+	return; // disabled on fork
+	// biome-ignore lint/correctness/noUnreachable: fork kill-switch — keep upstream body intact for merge clarity
 	if (env.NODE_ENV === "development") {
 		dialog.showMessageBox({
 			type: "info",

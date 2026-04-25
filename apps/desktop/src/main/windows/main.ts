@@ -13,7 +13,6 @@ import {
 } from "shared/env.shared";
 import type { AgentLifecycleEvent } from "shared/notification-types";
 import { createIPCHandler } from "trpc-electron/main";
-import { productName } from "~/package.json";
 import { appState } from "../lib/app-state";
 import { browserManager } from "../lib/browser/browser-manager";
 import { createApplicationMenu } from "../lib/menu";
@@ -95,8 +94,8 @@ export async function MainWindow() {
 	const isDev = env.NODE_ENV === "development";
 	const workspaceName = isDev ? getEnvWorkspaceName() : undefined;
 	const windowTitle = workspaceName
-		? `${productName} — ${workspaceName}`
-		: productName;
+		? `${app.name} — ${workspaceName}`
+		: app.name;
 
 	const window = createWindow({
 		id: "main",

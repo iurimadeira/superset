@@ -49,11 +49,14 @@ void applyShellEnvToProcess().catch((error) => {
 	console.error("[main] Failed to apply shell environment:", error);
 });
 
+// Fork build: brand the app so it's instantly distinguishable from upstream Superset
+app.setName("Superset Fork");
+
 // Dev mode: label the app with the workspace name so multiple worktrees are distinguishable
 if (IS_DEV) {
 	const workspaceName = resolveDevWorkspaceName();
 	if (workspaceName) {
-		app.setName(`Superset (${workspaceName})`);
+		app.setName(`Superset Fork (${workspaceName})`);
 	}
 }
 

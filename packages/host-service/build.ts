@@ -17,7 +17,14 @@ const result = await Bun.build({
 	outdir,
 	naming: "host-service.js",
 	format: "esm",
-	external: ["better-sqlite3", "node-pty", "@parcel/watcher"],
+	external: [
+		"better-sqlite3",
+		"node-pty",
+		"@parcel/watcher",
+		"onnxruntime-node",
+		"@ast-grep/napi",
+		"libsql",
+	],
 });
 
 if (!result.success) {
